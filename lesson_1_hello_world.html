@@ -1,0 +1,169 @@
+
+<style>
+  h2.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+  .lesson { max-width: 680px; font-family: var(--font-sans); padding: 1.5rem 0; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 20px; margin-bottom: 8px; }
+  .badge-story { background: #EEEDFE; color: #3C3489; }
+  .badge-concept { background: #E1F5EE; color: #085041; }
+  .badge-code { background: #E6F1FB; color: #0C447C; }
+  .badge-mistake { background: #FAECE7; color: #712B13; }
+  .badge-challenge { background: #FAEEDA; color: #633806; }
+  .badge-quiz { background: #EAF3DE; color: #27500A; }
+  .section { margin-bottom: 2rem; }
+  .section-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 6px; }
+  .section-body { font-size: 15px; color: var(--color-text-secondary); line-height: 1.7; margin: 0; }
+  .analogy-card { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; border: 0.5px solid var(--color-border-tertiary); }
+  .analogy-big { font-size: 28px; margin-bottom: 8px; }
+  .code-block { background: #0f1117; border-radius: var(--border-radius-lg); padding: 1.25rem; overflow-x: auto; }
+  .code-line { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 10px; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; }
+  .code-line:last-child { margin-bottom: 0; }
+  .code-text { color: #e2e8f0; white-space: pre; }
+  .code-kw { color: #c792ea; }
+  .code-str { color: #c3e88d; }
+  .code-num { color: #f78c6c; }
+  .code-type { color: #82aaff; }
+  .code-comment-inline { color: #546e7a; font-style: italic; font-size: 12px; }
+  .code-sep { border: none; border-left: 0.5px solid #2d3748; margin: 0 4px; }
+  .comment-bubble { background: #1e2433; border-radius: 6px; padding: 4px 10px; font-family: var(--font-sans); font-size: 12px; color: #90adb8; white-space: normal; line-height: 1.5; flex-shrink: 0; max-width: 220px; align-self: center; }
+  .mistake-list { list-style: none; padding: 0; margin: 0; }
+  .mistake-list li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; }
+  .mistake-list li:last-child { border-bottom: none; }
+  .mistake-icon { font-size: 16px; margin-top: 2px; }
+  .challenge-box { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; background: var(--color-background-primary); }
+  .challenge-task { font-size: 14px; color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 12px; }
+  .challenge-task code { background: var(--color-background-secondary); padding: 1px 5px; border-radius: 4px; font-family: var(--font-mono); font-size: 13px; color: var(--color-text-primary); }
+  .quiz-q { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 10px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 6px; }
+  .quiz-opt { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); cursor: pointer; font-size: 13px; color: var(--color-text-secondary); transition: background 0.15s; background: var(--color-background-primary); }
+  .quiz-opt:hover { background: var(--color-background-secondary); }
+  .quiz-opt.correct { background: #EAF3DE; border-color: #639922; color: #27500A; }
+  .quiz-opt.wrong { background: #FCEBEB; border-color: #E24B4A; color: #791F1F; }
+  .quiz-opt.disabled { pointer-events: none; }
+  .quiz-feedback { font-size: 13px; margin-top: 8px; min-height: 18px; color: var(--color-text-secondary); }
+  .quiz-section { margin-bottom: 1.5rem; }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1.5rem 0; }
+</style>
+
+<h2 class="sr-only">Lesson 1: Hello World — an interactive Solidity lesson with analogy, code breakdown, common mistakes, challenge, and quiz.</h2>
+<div class="lesson">
+
+  <div style="margin-bottom: 2rem;">
+    <p style="font-size: 12px; color: var(--color-text-tertiary); margin: 0 0 4px;">Lesson 1 of Chapter 1</p>
+    <p style="font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 4px;">Hello World</p>
+    <p style="font-size: 14px; color: var(--color-text-secondary); margin: 0;">Your very first Solidity contract</p>
+  </div>
+
+  <div class="section">
+    <span class="badge badge-story">🌍 Real-life analogy</span>
+    <div class="analogy-card">
+      <div class="analogy-big">📋</div>
+      <p style="font-size: 15px; color: var(--color-text-primary); margin: 0 0 6px; font-weight: 500;">Think of it like a notice board</p>
+      <p style="font-size: 14px; color: var(--color-text-secondary); margin: 0; line-height: 1.7;">A contract is like a public notice board in a building. Anyone can walk past and read what's written on it. Once it's posted on the blockchain, it lives there permanently. <code style="background: var(--color-background-primary); padding: 1px 5px; border-radius: 4px; font-family: var(--font-mono); font-size: 12px;">HelloWorld</code> is the board, and <code style="background: var(--color-background-primary); padding: 1px 5px; border-radius: 4px; font-family: var(--font-mono); font-size: 12px;">greet</code> is the message pinned to it.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <span class="badge badge-concept">🧠 Plain English</span>
+    <p class="section-body">A Solidity contract is a small program that lives on the blockchain. It can store data and let people interact with it. This contract does the simplest thing possible: it stores the text "Hello World!" and makes it readable by anyone. The <code style="background: var(--color-background-secondary); padding: 1px 5px; border-radius: 4px; font-family: var(--font-mono); font-size: 13px;">pragma</code> line at the top just tells the compiler which version of Solidity to use — like telling your friend which language to speak before starting a conversation.</p>
+  </div>
+
+  <div class="section">
+    <span class="badge badge-code">💻 Code, line by line</span>
+    <div class="code-block">
+      <div class="code-line">
+        <span class="code-text"><span class="code-comment-inline">// SPDX-License-Identifier: MIT</span></span>
+        <div class="comment-bubble">License tag — tells others they can freely use your code</div>
+      </div>
+      <div class="code-line">
+        <span class="code-text"><span class="code-kw">pragma</span> solidity ^<span class="code-num">0.8.26</span>;</span>
+        <div class="comment-bubble">Use Solidity v0.8.26 or higher (but not v0.9+)</div>
+      </div>
+      <div class="code-line">
+        <span class="code-text"><span class="code-kw">contract</span> <span class="code-type">HelloWorld</span> {</span>
+        <div class="comment-bubble">Define the contract — like naming the notice board</div>
+      </div>
+      <div class="code-line">
+        <span class="code-text" style="padding-left: 16px;"><span class="code-type">string</span> <span class="code-kw">public</span> greet = <span class="code-str">"Hello World!"</span>;</span>
+        <div class="comment-bubble">A public text variable anyone can read</div>
+      </div>
+      <div class="code-line">
+        <span class="code-text">}</span>
+        <div class="comment-bubble">Close the contract block</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <span class="badge badge-mistake">⚠️ Common mistakes</span>
+    <ul class="mistake-list">
+      <li>
+        <span class="mistake-icon"><i class="ti ti-alert-triangle" style="font-size:16px; color: #D85A30;" aria-hidden="true"></i></span>
+        <span>Forgetting the semicolon <code style="background: var(--color-background-secondary); padding: 1px 5px; border-radius: 4px; font-family: var(--font-mono); font-size: 12px;">;</code> at the end of the variable line — Solidity requires it, unlike some other languages.</span>
+      </li>
+      <li>
+        <span class="mistake-icon"><i class="ti ti-alert-triangle" style="font-size:16px; color: #D85A30;" aria-hidden="true"></i></span>
+        <span>Writing the wrong pragma version. The <code style="background: var(--color-background-secondary); padding: 1px 5px; border-radius: 4px; font-family: var(--font-mono); font-size: 12px;">^</code> symbol means "this version or higher". Without it, only the exact version works.</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <span class="badge badge-challenge">🧪 Mini challenge</span>
+    <div class="challenge-box">
+      <p class="challenge-task">Change the greeting from <code>"Hello World!"</code> to your own name — like <code>"Hello, Sara!"</code>. Then add a second public variable called <code>author</code> of type <code>string</code> that stores your name. Can you figure out how?</p>
+      <button onclick="sendPrompt('Show me the solution for the Hello World mini challenge: adding a second string variable called author')" style="font-size: 13px; padding: 6px 14px; cursor: pointer; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); color: var(--color-text-primary);">See solution ↗</button>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <span class="badge badge-quiz">✅ Quick quiz</span>
+
+    <div class="quiz-section" id="q1">
+      <p class="quiz-q">1. What does the <code style="background: var(--color-background-secondary); padding: 1px 5px; border-radius: 4px; font-family: var(--font-mono); font-size: 13px;">public</code> keyword do to a variable?</p>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answer('q1', this, false)">It makes the variable editable by anyone</div>
+        <div class="quiz-opt" onclick="answer('q1', this, true)">It allows anyone to read the variable's value</div>
+        <div class="quiz-opt" onclick="answer('q1', this, false)">It hides the variable from the blockchain</div>
+      </div>
+      <p class="quiz-feedback" id="q1-fb"></p>
+    </div>
+
+    <div class="quiz-section" id="q2">
+      <p class="quiz-q">2. What does the <code style="background: var(--color-background-secondary); padding: 1px 5px; border-radius: 4px; font-family: var(--font-mono); font-size: 13px;">^</code> symbol mean in <code style="background: var(--color-background-secondary); padding: 1px 5px; border-radius: 4px; font-family: var(--font-mono); font-size: 13px;">^0.8.26</code>?</p>
+      <div class="quiz-options">
+        <div class="quiz-opt" onclick="answer('q2', this, false)">Use only version 0.8.26, nothing else</div>
+        <div class="quiz-opt" onclick="answer('q2', this, false)">Use any version below 0.8.26</div>
+        <div class="quiz-opt" onclick="answer('q2', this, true)">Use version 0.8.26 or higher, but below 0.9.0</div>
+      </div>
+      <p class="quiz-feedback" id="q2-fb"></p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function answer(qId, el, isCorrect) {
+  const opts = el.parentElement.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.classList.add('disabled'));
+  el.classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) {
+    opts.forEach(o => { if (o.dataset.correct) o.classList.add('correct'); });
+  }
+  const fb = document.getElementById(qId + '-fb');
+  fb.textContent = isCorrect ? '✓ Correct! Well done.' : '✗ Not quite — the correct answer is highlighted above.';
+  fb.style.color = isCorrect ? '#27500A' : '#791F1F';
+  if (!isCorrect) {
+    opts.forEach(o => {
+      if (!o.classList.contains('wrong') && !o.classList.contains('correct')) {
+        o.style.opacity = '0.4';
+      }
+    });
+  }
+}
+const q1opts = document.querySelectorAll('#q1 .quiz-opt');
+q1opts[1].dataset.correct = true;
+const q2opts = document.querySelectorAll('#q2 .quiz-opt');
+q2opts[2].dataset.correct = true;
+</script>
